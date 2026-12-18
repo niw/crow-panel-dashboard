@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2025", "dom", "dom.iterable"],
+		"jsx": "react-jsx",
+		"types": ["vite/client", "web-bluetooth", "w3c-web-serial"],
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.client.tsbuildinfo"
+	},
+	"include": ["src/client", "shared", "vite.config.ts"]
+}

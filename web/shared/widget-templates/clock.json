@@ -1,0 +1,35 @@
+{
+	"name": "Clock",
+	"script": "-- A clock with the date and the time zone below it, in the largest font that fits the slot.\n\nwidget = {\n  update = 60,\n  parameters = {\n    { name = \"show_date\", type = \"boolean\", label = \"Show the date\", default = true },\n    { name = \"hour12\", type = \"boolean\", label = \"12-hour clock\", default = false },\n    { name = \"show_time_zone\", type = \"boolean\", label = \"Show the time zone\", default = false },\n    { name = \"time_zone\", type = \"time_zone\", label = \"Time zone\" },\n  },\n}\n\nlocal WEEKDAYS = { \"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\" }\nlocal MONTHS = {\n  \"January\", \"February\", \"March\", \"April\", \"May\", \"June\",\n  \"July\", \"August\", \"September\", \"October\", \"November\", \"December\",\n}\nlocal PADDING = 12\nlocal DATE_GAP = 16\nlocal LINE_GAP = 8\n-- The space between the time and AM or PM beside it, and the line between them when it is below.\nlocal PERIOD_GAP = 8\nlocal PERIOD_LINE_GAP = 16\n\nlocal function round(value)\n  return math.floor(value + 0.5)\nend\n\n-- The time, AM or PM for a 12-hour clock or nil, and the date.\nlocal function clock_text(settings, time)\n  local date = string.format(\"%s, %s %d\", WEEKDAYS[time.weekday], MONTHS[time.month], time.day)\n  if not settings.hour12 then\n    return string.format(\"%02d:%02d\", time.hour, time.minute), nil, date\n  end\n  local hour = time.hour % 12\n  if hour == 0 then\n    hour = 12\n  end\n  return string.format(\"%d:%02d\", hour, time.minute), time.hour < 12 and \"AM\" or \"PM\", date\nend\n\n-- The city of the time zone and its offset from UTC, such as \"New York (UTC-5)\", \"UTC\" for UTC, or only the offset\n-- when the name is unknown.\nlocal function time_zone_text(time)\n  if time.time_zone == \"UTC\" then\n    return \"UTC\"\n  end\n  local minutes = math.abs(time.utc_offset) // 60\n  local offset = string.format(\"UTC%s%d\", time.utc_offset < 0 and \"-\" or \"+\", minutes // 60)\n  if minutes % 60 ~= 0 then\n    offset = string.format(\"%s:%02d\", offset, minutes % 60)\n  end\n  local city = (time.time_zone:match(\"[^/]+$\") or \"\"):gsub(\"_\", \" \")\n  if city == \"\" then\n    return offset\n  end\n  return string.format(\"%s (%s)\", city, offset)\nend\n\n-- The lines below the time, in the tiny font, with their height and the gaps.\nlocal function lines_below(texts)\n  local lines = {}\n  local height = 0\n  for index, text in ipairs(texts) do\n    height = height + (index == 1 and DATE_GAP or LINE_GAP) + draw.cap_height(\"tiny\")\n    lines[index] = { text = text, bottom = height }\n  end\n  return lines, height\nend\n\n-- The largest font of the time that fits with AM or PM beside it or below it, and the lines below them.\n-- Keep AM and PM smaller than the time when the time uses a large font.\nlocal function layout(text, period, width, height, lines_height)\n  for _, font in ipairs({ \"clock\", \"large\", \"medium\", \"small\" }) do\n    local text_width = draw.measure(font, text)\n    local cap_height = draw.cap_height(font)\n    if period == nil then\n      if (text_width <= width and cap_height + lines_height <= height) or font == \"small\" then\n        return { font = font, height = cap_height }\n      end\n    else\n      local period_font = font == \"small\" and \"small\" or \"medium\"\n      local period_width = draw.measure(period_font, period)\n      if text_width + PERIOD_GAP + period_width <= width and cap_height + lines_height <= height then\n        return { font = font, height = cap_height, period_font = period_font, period_beside = true }\n      end\n      local below_height = cap_height + PERIOD_LINE_GAP + draw.cap_height(period_font)\n      if (text_width <= width and below_height + lines_height <= height) or font == \"small\" then\n        return { font = font, height = below_height, period_font = period_font, period_beside = false }\n      end\n    end\n  end\nend\n\nfunction render(slot, time, settings)\n  local text, period, date = clock_text(settings, time)\n  local width = slot.width - PADDING * 2\n  local height = slot.height - PADDING * 2\n\n  local texts = {}\n  if settings.show_date then\n    table.insert(texts, date)\n  end\n  if settings.show_time_zone then\n    table.insert(texts, time_zone_text(time))\n  end\n  local lines, lines_height = lines_below(texts)\n  local block = layout(text, period, width, height, lines_height)\n\n  local top = slot.y + round((slot.height - block.height - lines_height) / 2)\n  local baseline = top + draw.cap_height(block.font)\n  local center = slot.x + round(slot.width / 2)\n  if period ~= nil and block.period_beside then\n    local text_width = draw.measure(block.font, text)\n    local total_width = text_width + PERIOD_GAP + draw.measure(block.period_font, period)\n    local left = center - total_width // 2\n    draw.text(block.font, left, baseline, text)\n    draw.text(block.period_font, left + text_width + PERIOD_GAP, baseline, period)\n  else\n    draw.text(block.font, center, baseline, text, \"center\")\n    if period ~= nil then\n      draw.text(block.period_font, center, top + block.height, period, \"center\")\n    end\n  end\n  for _, line in ipairs(lines) do\n    draw.text(\"tiny\", center, top + block.height + line.bottom, line.text, \"center\")\n  end\nend\n",
+	"definition": {
+		"update": 60,
+		"parameters": [
+			{
+				"name": "show_date",
+				"label": "Show the date",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "hour12",
+				"label": "12-hour clock",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "show_time_zone",
+				"label": "Show the time zone",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "time_zone",
+				"label": "Time zone",
+				"type": "time_zone",
+				"default": ""
+			}
+		],
+		"data": []
+	},
+	"images": []
+}

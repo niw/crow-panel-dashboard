@@ -1,0 +1,6 @@
+# Name,   Type, SubType, Offset, Size
+nvs,      data, nvs,     ,       0x6000,
+phy_init, data, phy,     ,       0x1000,
+factory,  app,  factory, ,       0x300000,
+# What the device fetched, which lasts through deep sleep. See main/cache.c.
+cache,    data, nvs,     ,       0x100000,

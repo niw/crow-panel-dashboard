@@ -1,0 +1,24 @@
+{
+	"name": "Image",
+	"script": "-- One of the images, centered in the slot, with a caption below it.\n\nwidget = {\n  parameters = {\n    { name = \"picture\", type = \"image\", label = \"Image\" },\n    { name = \"caption\", type = \"string\", label = \"Caption\", default = \"\", max_length = 100 },\n  },\n}\n\nlocal GAP = 8\n\nfunction render(slot, time, settings)\n  local size = draw.image_size(settings.picture)\n  local center_x = slot.x + slot.width // 2\n  if size == nil then\n    local baseline = slot.y + (slot.height + draw.cap_height(\"small\")) // 2\n    draw.text(\"small\", center_x, baseline, \"Choose an image\", \"center\")\n    return\n  end\n  local caption_height = 0\n  if settings.caption ~= \"\" then\n    caption_height = GAP + draw.line_height(\"medium\")\n  end\n  local top = slot.y + (slot.height - size.height - caption_height) // 2\n  draw.image(settings.picture, center_x - size.width // 2, top)\n  if caption_height > 0 then\n    local baseline = top + size.height + GAP + draw.cap_height(\"medium\")\n    draw.text(\"medium\", center_x, baseline, settings.caption, \"center\")\n  end\nend\n",
+	"definition": {
+		"update": 0,
+		"parameters": [
+			{
+				"name": "picture",
+				"label": "Image",
+				"type": "image",
+				"default": ""
+			},
+			{
+				"name": "caption",
+				"label": "Caption",
+				"type": "string",
+				"default": "",
+				"maxLength": 100
+			}
+		],
+		"data": []
+	},
+	"images": []
+}

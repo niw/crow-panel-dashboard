@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2025"],
+		"types": ["vite/client", "node"],
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+	},
+	"include": ["src/server", "shared", "scripts", "vite.node.config.ts"],
+	"exclude": ["src/server/cloudflare"]
+}

@@ -1,0 +1,14 @@
+/firmware/build/
+/firmware/managed_components/
+/firmware/dependencies.lock
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+/firmware/.cache/
+/web/node_modules/
+/web/dist/
+/web/.cloudflare/
+/web/.wrangler/
+/agent/server/node_modules/
+/web/.dev.vars
+/agent/linux/build/
+/web/data/

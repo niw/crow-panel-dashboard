@@ -1,0 +1,9 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2025", "dom", "dom.iterable"],
+		"types": ["vite/client", "node"],
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test-node.tsbuildinfo"
+	},
+	"include": ["test/harness/node.ts", "test/agent-session.test.ts"]
+}

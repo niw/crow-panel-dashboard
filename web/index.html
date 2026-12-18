@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>CrowPanel Dashboard</title>
+		<script>
+			// NOTE: Applies the theme chosen in Settings before the first paint. See src/client/theme.ts.
+			try {
+				const theme = localStorage.getItem("settings:theme");
+				if (theme !== null) document.documentElement.setAttribute("data-theme", theme);
+			} catch {}
+		</script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/client/main.tsx"></script>
+	</body>
+</html>

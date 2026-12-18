@@ -1,0 +1,35 @@
+menu "Dashboard"
+
+    config DASHBOARD_FULL_REFRESH_INTERVAL_MINUTES
+        int "Full refresh interval in minutes"
+        default 60
+        range 1 1440
+        help
+            The display is updated with a partial or a fast refresh, and with a full refresh at this interval to
+            clear ghosting.
+
+    config DASHBOARD_PARTIAL_REFRESH
+        bool "Update the dashboard with a partial refresh"
+        default y
+        help
+            Changes of the dashboard drive only the pixels that changed, without flashing. Otherwise they redraw the
+            whole display with a fast refresh, which flashes briefly.
+
+    config DASHBOARD_PARTIAL_REFRESH_AGAIN
+        int "Times to drive every pixel again after a partial refresh"
+        default 0
+        range 0 4
+        help
+            A partial refresh drives the pixels that changed once, which can leave the previous image faintly. Each
+            time drives every pixel once more toward the color that it has, which clears it without flashing, and
+            takes about a quarter of a second.
+
+    config DASHBOARD_PARTIAL_REFRESHES
+        int "Partial refreshes before a fast refresh"
+        default 10
+        range 1 1000
+        help
+            Each partial refresh leaves a little more ghosting, so a fast refresh of the whole display, which
+            clears it, comes after this many of them.
+
+endmenu

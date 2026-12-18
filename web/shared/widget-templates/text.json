@@ -1,0 +1,54 @@
+{
+	"name": "Text",
+	"script": "-- Text wrapped to the width of the slot, and centered vertically.\n\nwidget = {\n  parameters = {\n    { name = \"text\", type = \"text\", label = \"Text\", default = \"Hello\", max_length = 500 },\n    {\n      name = \"size\", type = \"choice\", label = \"Size\", default = \"medium\",\n      options = { { value = \"medium\", label = \"Medium\" }, { value = \"small\", label = \"Small\" } },\n    },\n    {\n      name = \"align\", type = \"choice\", label = \"Alignment\", default = \"center\",\n      options = {\n        { value = \"left\", label = \"Left\" }, { value = \"center\", label = \"Center\" }, { value = \"right\", label = \"Right\" },\n      },\n    },\n  },\n}\n\nlocal PADDING = 16\n\nlocal function round(value)\n  return math.floor(value + 0.5)\nend\n\n-- Breaks the text into lines that fit in the width, at spaces where possible.\nlocal function wrap(font, text, width)\n  local lines = {}\n  for paragraph in (text .. \"\\n\"):gmatch(\"(.-)\\n\") do\n    local line = \"\"\n    for word in (paragraph .. \" \"):gmatch(\"(.-) \") do\n      local candidate = line == \"\" and word or line .. \" \" .. word\n      if draw.measure(font, candidate) <= width then\n        line = candidate\n      else\n        if line ~= \"\" then\n          lines[#lines + 1] = line\n        end\n        line = \"\"\n        for _, code in utf8.codes(word) do\n          local character = utf8.char(code)\n          if draw.measure(font, line .. character) > width and line ~= \"\" then\n            lines[#lines + 1] = line\n            line = \"\"\n          end\n          line = line .. character\n        end\n      end\n    end\n    lines[#lines + 1] = line\n  end\n  return lines\nend\n\nfunction render(slot, time, settings)\n  local font = settings.size\n  local line_height = draw.line_height(font)\n  local lines = wrap(font, settings.text, slot.width - PADDING * 2)\n  local maximum_lines = math.max(1, (slot.height - PADDING * 2) // line_height)\n  local count = math.min(#lines, maximum_lines)\n\n  local block_height = (count - 1) * line_height + draw.cap_height(font)\n  local baseline = slot.y + round((slot.height - block_height) / 2) + draw.cap_height(font)\n  local x = slot.x + round(slot.width / 2)\n  if settings.align == \"left\" then\n    x = slot.x + PADDING\n  elseif settings.align == \"right\" then\n    x = slot.x + slot.width - PADDING\n  end\n  for index = 1, count do\n    draw.text(font, x, baseline, lines[index], settings.align)\n    baseline = baseline + line_height\n  end\nend\n",
+	"definition": {
+		"update": 0,
+		"parameters": [
+			{
+				"name": "text",
+				"label": "Text",
+				"type": "text",
+				"default": "Hello",
+				"maxLength": 500
+			},
+			{
+				"name": "size",
+				"label": "Size",
+				"type": "choice",
+				"default": "medium",
+				"options": [
+					{
+						"value": "medium",
+						"label": "Medium"
+					},
+					{
+						"value": "small",
+						"label": "Small"
+					}
+				]
+			},
+			{
+				"name": "align",
+				"label": "Alignment",
+				"type": "choice",
+				"default": "center",
+				"options": [
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "center",
+						"label": "Center"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					}
+				]
+			}
+		],
+		"data": []
+	},
+	"images": []
+}

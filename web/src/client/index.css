@@ -1,0 +1,145 @@
+@import "tailwindcss";
+/* daisyUI's own themes, which src/client/theme.ts lists too. System switches between light and dark. */
+@plugin "daisyui" {
+	themes:
+		light --default,
+		dark --prefersdark,
+		cupcake,
+		bumblebee,
+		emerald,
+		corporate,
+		synthwave,
+		retro,
+		cyberpunk,
+		valentine,
+		halloween,
+		garden,
+		forest,
+		aqua,
+		lofi,
+		pastel,
+		fantasy,
+		wireframe,
+		black,
+		luxury,
+		dracula,
+		cmyk,
+		autumn,
+		business,
+		acid,
+		lemonade,
+		night,
+		coffee,
+		winter,
+		dim,
+		nord,
+		sunset,
+		caramellatte,
+		abyss,
+		silk;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+}
+
+/* NOTE: The app scrolls in its own panes, so the page itself neither scrolls nor bounces past its edges.
+   A vertical overscroll-behavior: none here would also stop Chrome from bouncing the panes. The horizontal one keeps a
+   sideways swipe from going back in history. */
+html,
+body {
+	overflow: hidden;
+}
+
+html {
+	overscroll-behavior-x: none;
+}
+
+/* NOTE: A scroller that no other scroller holds. Without contain, a scroll that starts at its edge goes on to the page,
+   which does not bounce, so the scroller does not bounce either. */
+@utility scroll-panel {
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+}
+
+/* NOTE: iOS zooms into a focused field whose text is smaller than 16px. */
+@media (pointer: coarse) {
+	input,
+	textarea,
+	select {
+		font-size: 16px;
+	}
+}
+
+/* Markdown, such as the messages of the agent. */
+.markdown {
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+	white-space: normal;
+
+	& > * + * {
+		margin-top: 0.75em;
+	}
+	& h1 {
+		font-size: 1.4em;
+		font-weight: 700;
+	}
+	& h2 {
+		font-size: 1.25em;
+		font-weight: 700;
+	}
+	& h3 {
+		font-size: 1.1em;
+		font-weight: 600;
+	}
+	& ul {
+		list-style: disc;
+		padding-left: 1.5em;
+	}
+	& ol {
+		list-style: decimal;
+		padding-left: 1.5em;
+	}
+	& a {
+		text-decoration: underline;
+		color: var(--color-primary);
+	}
+	& code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		background: var(--color-base-300);
+		border-radius: 0.25rem;
+		padding: 0.1em 0.3em;
+	}
+	& pre {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		background: var(--color-base-300);
+		border-radius: 0.5rem;
+		padding: 0.75em 1em;
+		overflow-x: auto;
+
+		& code {
+			background: transparent;
+			padding: 0;
+		}
+	}
+	& blockquote {
+		border-left: 3px solid var(--color-base-300);
+		padding-left: 1em;
+		color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+	}
+	& table {
+		border-collapse: collapse;
+	}
+	& img {
+		max-width: 100%;
+	}
+	& th,
+	& td {
+		border: 1px solid var(--color-base-300);
+		padding: 0.25em 0.6em;
+	}
+}

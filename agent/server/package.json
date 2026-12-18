@@ -1,0 +1,20 @@
+{
+    "name": "crow-panel-agent-server",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "node src/server.ts",
+        "typecheck": "tsc"
+    },
+    "dependencies": {
+        "@anthropic-ai/claude-agent-sdk": "0.3.348",
+        "saxes": "6.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.12",
+        "typescript": "7.0.2"
+    },
+    "engines": {
+        "node": ">=26"
+    }
+}
